@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body className={`${inter.className} bg-slate-100 dark:bg-gray-800`}>
         <meta name="facebook-domain-verification" content="3v84x6tnl2ebgbx0atj2t8zvt5l582" />
         <script
@@ -37,7 +37,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </ThemeProvider>
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
         </body>
       </html>
   )

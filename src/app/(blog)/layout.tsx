@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/utils/seo'
 import { Inter } from 'next/font/google'
 import Header from '../../components/Header'
-import Footer from '../../components/FooterBlog'
+import Footer from '../../components/Footer'
 import { Analytics } from '../../components/VercelAnalytics'
 import { ThemeProvider } from "../../components/ThemeProvider";
 import { GoogleTagManager } from '@next/third-parties/google'
@@ -24,15 +24,15 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body className={`${inter.className} bg-slate-100 dark:bg-gray-800`}>
-        <GoogleTagManager gtmId={GTMID} />
+        {GTMID && <GoogleTagManager gtmId={GTMID} />}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Header />
           {children}
           <Footer />
         </ThemeProvider>
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
         </body>
       </html>
   )

@@ -22,14 +22,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body className={`${inter.className} bg-slate-100 dark:bg-gray-800`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Header />
           {children}
           <Footer />
         </ThemeProvider>
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
         </body>
       </html>
   )

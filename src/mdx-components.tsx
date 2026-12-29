@@ -1,14 +1,8 @@
-'use client'
 import * as React from "react"
-import { useMemo } from "react"
 import Image from "next/image"
 import { cn } from "@/utils/utils"
 import { Callout } from "@/components/Callout"
 import { MdxCard } from "@/components/MDXCard"
-import { getMDXComponent } from "next-contentlayer2/hooks"
-import { NewsletterFormStacked } from "./Newsletter"
-import { NewsletterSeries } from "./Newsletter"
-import { NewsletterCurious } from "./Newsletter"
 
 const components = {
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
@@ -140,25 +134,8 @@ const components = {
   Image,
   Callout,
   Card: MdxCard,
-  NewsletterFormStacked,
-  NewsletterSeries,
-  NewsletterCurious,
 }
 
-interface MdxProps {
-  code: string
+export function useMDXComponents() {
+  return components
 }
-
-export function Mdx({ code }: MdxProps) {
-  // getMDXComponent builds a component from the compiled MDX at runtime, so it
-  // cannot be hoisted out of render the way the lint rule wants. useMemo keeps
-  // it stable for a given `code`, which is the best available guarantee here.
-  const Component = useMemo(() => getMDXComponent(code), [code])
-
-  return (
-    <div className="mdx">
-      <Component components={components} />
-    </div>
-  )
-}
-

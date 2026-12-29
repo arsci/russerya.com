@@ -1,8 +1,7 @@
 import { compareDesc } from "date-fns"
-import { allVanPosts } from 'contentlayer2/generated'
-import { allTechPosts } from 'contentlayer2/generated'
-import { allHomePosts } from 'contentlayer2/generated'
-import { NewsletterMain } from "@/components/Newsletter"
+import { allVanPosts } from '@/utils/posts'
+import { allTechPosts } from '@/utils/posts'
+import { allHomePosts } from '@/utils/posts'
 import Image from "next/image"
 import Link from "next/link"
 
@@ -54,9 +53,9 @@ export default function Home() {
         </div>
         <div className="preview-cards">
           {allPosts.map((post) => (
-              <Link href={post.slug} key={post._id}>
+              <Link href={post.slug} key={post.slug}>
                 <div className="preview-article-wrapper-div">
-                <article key={post._id} className="preview-article">
+                <article key={post.slug} className="preview-article">
                   <div className="preview-article-date-time-category-grid">
                     <div className="preview-article-date-time-col">
                       <time
@@ -100,9 +99,6 @@ export default function Home() {
               </h3>
             </Link>
           </div>
-        </div>
-        <div className="mb-8 -mt-4">
-          <NewsletterMain />
         </div>
       </div>
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
