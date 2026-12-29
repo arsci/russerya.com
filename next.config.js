@@ -77,4 +77,17 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+const withMDX = require('@next/mdx')({
+  options: {
+    remarkPlugins: ['remark-frontmatter', 'remark-mdx-frontmatter', 'remark-gfm'],
+    rehypePlugins: [
+      'rehype-slug',
+      ['rehype-pretty-code', { theme: 'github-dark' }],
+      ['rehype-autolink-headings', {
+        properties: { className: ['subheading-anchor'], ariaLabel: 'Link to section' },
+      }],
+    ],
+  },
+})
+
+module.exports = withMDX(nextConfig)

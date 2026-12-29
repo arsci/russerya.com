@@ -87,13 +87,6 @@
   color: red;
 }
 
-.g-recaptcha {
-  overflow:hidden;
-  width:306px;
-  height:80px;
-  @apply border-2 rounded-xs;
-}
-
 .preview-cards-header-blog-pages {
   @apply mx-auto max-w-2xl lg:mx-0
 }

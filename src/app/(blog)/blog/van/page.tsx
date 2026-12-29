@@ -1,8 +1,6 @@
-'use client'
 import { compareDesc } from "date-fns"
-import { allVanPosts } from 'contentlayer2/generated'
+import { allVanPosts } from '@/utils/posts'
 import Link from "next/link";
-import { NewsletterMain } from "@/components/Newsletter";
  
 export default function Home() {
 
@@ -24,7 +22,7 @@ export default function Home() {
         </div>
         <div className="preview-cards" suppressHydrationWarning={true}>
           {posts.map((post) => (
-            <Link href={post.slug} key={post._id}>
+            <Link href={post.slug} key={post.slug}>
               <div className="preview-article-wrapper-div">
                 <article className="preview-article">
                   <div className="preview-article-date-time-category-grid">

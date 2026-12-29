@@ -26,9 +26,6 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ],
-      "contentlayer2/generated": [
-        "./.contentlayer/generated"
       ]
     }
   },
@@ -37,7 +34,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".contentlayer/generated",
     "src/components/Container.jsx",
     ".next/dev/types/**/*.ts"
   ],

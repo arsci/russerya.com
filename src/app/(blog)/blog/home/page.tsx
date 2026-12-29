@@ -1,5 +1,5 @@
 import { compareDesc } from "date-fns"
-import { allHomePosts } from 'contentlayer2/generated'
+import { allHomePosts } from '@/utils/posts'
 import Link from "next/link";
 
 import type { Metadata } from 'next'
@@ -31,9 +31,9 @@ export default function Home() {
         </div>
         <div className="preview-cards">
           {posts.map((post) => (
-            <Link href={post.slug} key={post._id}>
+            <Link href={post.slug} key={post.slug}>
               <div className="preview-article-wrapper-div">
-                <article key={post._id} className="preview-article">
+                <article key={post.slug} className="preview-article">
                   <div className="preview-article-date-time-category-grid">
                     <div className="preview-article-date-time-col">
                       <time

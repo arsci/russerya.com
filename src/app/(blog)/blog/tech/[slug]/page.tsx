@@ -1,11 +1,9 @@
-import { join } from 'path'
 import Image from 'next/image'
 import { env } from '@/env.mjs'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { absoluteUrl } from '@/utils/utils'
-import { Mdx } from '@/components/MDXComponents'
-import { allTechPosts } from 'contentlayer2/generated'
+import { allTechPosts } from '@/utils/posts'
 import ReturnButton from '@/components/ReturnButton'
 
 interface PostPageProps {
@@ -15,13 +13,7 @@ interface PostPageProps {
 }
 
 async function getPostFromParams(params: { slug: string }) {
-  const post = allTechPosts.find((post) => post._raw.flattenedPath === join("blog/tech/", params.slug))
-
-  if (!post) {
-    null
-  }
-
-  return post
+  return allTechPosts.find(post => post.slug === `/blog/tech/${params.slug}`)
 }
 
 export async function generateMetadata({
@@ -118,7 +110,7 @@ export default async function Post({ params }: PostPageProps) {
           <div className="sm:px-8 mt-8">
               <article>
                 <div className='mt-8'>
-                  <Mdx code={post.body.code} />
+                  <div className="mdx"><post.Content /></div>
                 </div>
               </article>
           </div>

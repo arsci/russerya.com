@@ -1,13 +1,10 @@
-import { join } from 'path'
 import Image from 'next/image'
 import { env } from '@/env.mjs'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { absoluteUrl } from '@/utils/utils'
-import { Mdx } from '@/components/MDXComponents'
-import { allHomePosts } from 'contentlayer2/generated'
+import { allHomePosts } from '@/utils/posts'
 import ReturnButton from '@/components/ReturnButton'
-import { NewsletterMain } from '@/components/Newsletter'
 
 interface PostPageProps {
   params: Promise<{
@@ -16,13 +13,7 @@ interface PostPageProps {
 }
 
 async function getPostFromParams(params: { slug: string }) {
-  const post = allHomePosts.find((post) => post._raw.flattenedPath === join("blog/home/", params.slug))
-
-  if (!post) {
-    null
-  }
-
-  return post
+  return allHomePosts.find(post => post.slug === `/blog/home/${params.slug}`)
 }
 
 export async function generateMetadata({
@@ -119,7 +110,7 @@ export default async function Post({ params }: PostPageProps) {
           <div className="sm:px-8 mt-8">
               <article>
                 <div className='mt-8'>
-                  <Mdx code={post.body.code} />
+                  <div className="mdx"><post.Content /></div>
                 </div>
               </article>
           </div>
